@@ -1,18 +1,13 @@
 from django.shortcuts import render, redirect
+
+from .base_ctl import BaseCtl
 from ..models import User
 from ..service.role_service import RoleService
 from ..service.user_service import UserService
 from ..utility.data_validator import DataValidator
 
 
-class UserCtl:
-
-    def __init__(self):
-        self.form = {}
-        self.form['id'] = 0
-        self.form['message'] = ''
-        self.form['error'] = False
-        self.form['input_error'] = {}
+class UserCtl(BaseCtl):
 
     def preload(self, request):
         return RoleService().search({})
@@ -96,57 +91,32 @@ class UserCtl:
     def display(self, request, id=0):
 
         if id > 0:
-            user = UserService().get(id)
+            user = self.get_service().get(id)
             self.model_to_form(user)
 
-        return render(request, 'user.html', {'form': self.form, 'preload_list': self.preload(request)})
+        return render(request, self.get_template(), {'form': self.form, 'preload_list': self.preload(request)})
 
     def submit(self, request):
 
-        operation = request.POST.get('operation', '')
+        try:
+            user = self.form_to_model(User())
+            self.get_service().save(user)
 
-        if operation == 'save':
+            self.form['error'] = False
 
-            self.request_to_form(request)
-
-            if self.input_validation(request):
-                return render(request, 'user.html', {'form': self.form, 'preload_list': self.preload(request)})
-
-            try:
-                user = self.form_to_model(User())
-                UserService().save(user)
-
-                self.form['error'] = False
+            if self.form['id'] > 0:
+                self.form['message'] = 'User Updated Successfully...!!!'
+            else:
                 self.form['message'] = 'User Added Successfully...!!!'
 
-            except Exception as e:
-                self.form['error'] = True
-                self.form['message'] = str(e)
+        except Exception as e:
+            self.form['error'] = True
+            self.form['message'] = str(e)
 
-            return render(request, 'user.html', {'form': self.form, 'preload_list': self.preload(request)})
+        return render(request, self.get_template(), {'form': self.form, 'preload_list': self.preload(request)})
 
-        elif operation == 'update':
+    def get_service(self):
+        return UserService()
 
-            self.request_to_form(request)
-
-            if self.input_validation(request):
-                return render(request, 'user.html', {'form': self.form, 'preload_list': self.preload(request)})
-
-            try:
-                user = self.form_to_model(User())
-                UserService().save(user)
-
-                self.form['error'] = False
-                self.form['message'] = 'User Updated Successfully...!!!'
-
-            except Exception as e:
-                self.form['error'] = True
-                self.form['message'] = str(e)
-
-            return render(request, 'user.html', {'form': self.form, 'preload_list': self.preload(request)})
-
-        elif operation == "reset":
-            return redirect('/ors/User/')
-
-        elif operation == "list":
-            return redirect('/ors/UserList/')
+    def get_template(self):
+        return 'user.html'

@@ -1,18 +1,10 @@
 from django.shortcuts import render, redirect
+
+from .base_ctl import BaseCtl
 from ..service.user_service import UserService
 
 
-class UserListCtl:
-
-    def __init__(self):
-        self.form = {}
-        self.form['id'] = 0
-        self.form['message'] = ''
-        self.form['error'] = False
-        self.form['input_error'] = {}
-        self.form['page_no'] = 1
-        self.form['page_size'] = 5
-        self.form['list'] = []
+class UserListCtl(BaseCtl):
 
     def request_to_form(self, request):
         self.form['first_name'] = request.POST.get('firstName')
@@ -20,11 +12,11 @@ class UserListCtl:
     def display(self, request, id=0):
 
         if id > 0:
-            UserService().delete(id)
+            self.get_service().delete(id)
             return redirect('/ors/UserList/')
 
-        self.form['list'] = UserService().search(self.form)
-        return render(request, 'user_list.html', {'form': self.form})
+        self.form['list'] = self.get_service().search(self.form)
+        return render(request, self.get_template(), {'form': self.form})
 
     def submit(self, request):
 
@@ -40,6 +32,12 @@ class UserListCtl:
             self.form['page_no'] = 1
             self.form['first_name'] = request.POST.get('firstName', '')
 
-        self.form['list'] = UserService().search(self.form)
+        self.form['list'] = self.get_service().search(self.form)
 
-        return render(request, 'user_list.html', {'form': self.form})
+        return render(request, self.get_template(), {'form': self.form})
+
+    def get_service(self):
+        return UserService()
+
+    def get_template(self):
+        return 'user_list.html'
