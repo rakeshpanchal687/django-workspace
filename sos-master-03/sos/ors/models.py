@@ -15,6 +15,7 @@ class User(models.Model):
     class Meta:
         db_table = 'sos_user'
 
+<<<<<<< HEAD
 
 class Role(models.Model):
     name = models.CharField(max_length=100)
@@ -22,3 +23,11 @@ class Role(models.Model):
 
     class Meta:
         db_table = 'sos_role'
+=======
+class Role(models.Model):
+    name = models.CharField(max_length=100)
+    description = models.CharField(max_length=500)
+
+    class Meta:
+        db_table = "sos_role"
+>>>>>>> 56fcb77 (09 dec 26)

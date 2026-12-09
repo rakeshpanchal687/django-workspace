@@ -3,7 +3,11 @@ from abc import ABC, abstractmethod
 from django.shortcuts import render
 
 
+<<<<<<< HEAD
 class BaseCtl:
+=======
+class BaseCtl(ABC):
+>>>>>>> 56fcb77 (09 dec 26)
 
     def __init__(self):
         self.form = {}
@@ -53,9 +57,15 @@ class BaseCtl:
 
         if request.method == "POST":
 
+<<<<<<< HEAD
             self.request_to_form(request)
 
             if self.input_validation(request):
+=======
+            self.request_to_form(request)#User ne jo data submit kiya hai, use form dictionary mein store karenge.#
+
+            if self.input_validation(request):#Check karenge ki user ne correct data enter kiya hai ya nahi.#
+>>>>>>> 56fcb77 (09 dec 26)
                 return render(request, self.get_template(), {'form': self.form, 'preload_list': self.preload(request)})
 
             return self.submit(request)
