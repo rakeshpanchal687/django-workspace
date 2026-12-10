@@ -56,6 +56,7 @@
                 <td style="position: fixed;"><font color="red">{{ form.input_error.address }}</font></td>
             </tr>
             <tr>
+<<<<<<< HEAD
                 <th>Gender:</th>
                 <td>
                      {{ preload_data.gender_select|safe }}
@@ -70,14 +71,23 @@
                 <td style="position: fixed; color: red;">{{ form.input_error.role_id }}</td>
             </tr>
             <tr>
+=======
+>>>>>>> 6c123f79b96a2c4e81d089ef36805412300a59fb
                 <th></th>
                 <td>
                     {% if form.id > 0 %}
                     <input type="submit" name="operation" value="update">
+<<<<<<< HEAD
                     <button><a href="/ors/UserList/">list</a></button>
                     {% else %}
                     <input type="submit" name="operation" value="save">
                     <button><a href="/ors/User/">reset</a></button>
+=======
+                    <input type="submit" name="operation" value="list">
+                    {% else %}
+                    <input type="submit" name="operation" value="save">
+                    <input type="submit" name="operation" value="reset">
+>>>>>>> 6c123f79b96a2c4e81d089ef36805412300a59fb
                     {% endif %}
                 </td>
             </tr>

@@ -28,15 +28,22 @@
             <th>FirstName</th>
             <th>LastName</th>
             <th>LoginId</th>
+<<<<<<< HEAD
             <!--            <th>Password</th>-->
             <th>DOB</th>
             <th>Address</th>
             <th>Role</th>
+=======
+            <th>Password</th>
+            <th>DOB</th>
+            <th>Address</th>
+>>>>>>> 6c123f79b96a2c4e81d089ef36805412300a59fb
             <th>Edit | Delete</th>
         </tr>
         {% for l in form.list %}
         <tr align="center">
             <td>{{ form.index|add:forloop.counter }}</td>
+<<<<<<< HEAD
             <td>{{ l.first_name }}</td>
             <td>{{ l.last_name }}</td>
             <td>{{ l.login_id }}</td>
@@ -45,6 +52,17 @@
             <td>{{ l.address }}</td>
             <td>{{ l.role_name }}</td>
             <td><a href="/ors/User/{{ l.id }}/">edit</a> | <a href="/ors/UserList/{{ l.id }}/">delete</a>
+=======
+            <!--            <td>{{ l.id }}</td>-->
+            <td>{{ l.first_name }}</td>
+            <td>{{ l.last_name }}</td>
+            <td>{{ l.login_id }}</td>
+            <td>{{ l.password }}</td>
+            <td>{{ l.dob }}</td>
+            <td>{{ l.address }}</td>
+            <td><a href="/ors/save/{{l.id}}/">edit</a> | <a href="/ors/delete/{{l.id}}/">delete</a>
+
+>>>>>>> 6c123f79b96a2c4e81d089ef36805412300a59fb
             </td>
         </tr>
         {% endfor %}
@@ -63,5 +81,9 @@
     </table>
     <input type="hidden" name="pageNo" value="{{ form.page_no}} ">
 </form>
+<<<<<<< HEAD
+=======
+
+>>>>>>> 6c123f79b96a2c4e81d089ef36805412300a59fb
 </body>
 </html>

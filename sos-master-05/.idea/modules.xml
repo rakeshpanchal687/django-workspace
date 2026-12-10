@@ -2,7 +2,11 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
+<<<<<<< HEAD
       <module fileurl="file://$PROJECT_DIR$/.idea/sos-master-05.iml" filepath="$PROJECT_DIR$/.idea/sos-master-05.iml" />
+=======
+      <module fileurl="file://$PROJECT_DIR$/.idea/django-workspace.iml" filepath="$PROJECT_DIR$/.idea/django-workspace.iml" />
+>>>>>>> 6c123f79b96a2c4e81d089ef36805412300a59fb
     </modules>
   </component>
 </project>

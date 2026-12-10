@@ -12,9 +12,15 @@
         <h1>Login</h1>
         <div style="height: 30px;">
             {% if form.error %}
+<<<<<<< HEAD
             <h3><font color="red">{{ form.message }}</font></h3>
             {% else %}
             <h3><font color="green">{{ form.message }}</font></h3>
+=======
+            <h3><font color="red">{{ form.message  }}</font></h3>
+            {% else %}
+            <h3><font color="green">{{ form.message  }}</font></h3>
+>>>>>>> 6c123f79b96a2c4e81d089ef36805412300a59fb
             {% endif %}
         </div>
         <table>
@@ -27,6 +33,10 @@
                 <th>Password:</th>
                 <td><input type="password" name="password" value="{{ form.password }}"></td>
                 <td style="position: fixed;"><font color="red">{{ form.input_error.password }}</font></td>
+<<<<<<< HEAD
+=======
+
+>>>>>>> 6c123f79b96a2c4e81d089ef36805412300a59fb
             </tr>
             <tr>
                 <th></th>

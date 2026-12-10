@@ -1,5 +1,9 @@
 """
+<<<<<<< HEAD
 WSGI config for sos project.
+=======
+WSGI config for SOS project.
+>>>>>>> 6c123f79b96a2c4e81d089ef36805412300a59fb
 
 It exposes the WSGI callable as a module-level variable named ``application``.
 

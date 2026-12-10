@@ -1,5 +1,6 @@
 from django.db import models
 
+<<<<<<< HEAD
 
 class DropdownItem:
     def get_key(self):
@@ -10,12 +11,16 @@ class DropdownItem:
 
 
 class User(DropdownItem, models.Model):
+=======
+class User(models.Model):
+>>>>>>> 6c123f79b96a2c4e81d089ef36805412300a59fb
     first_name = models.CharField(max_length=50)
     last_name = models.CharField(max_length=50)
     login_id = models.CharField(max_length=50)
     password = models.CharField(max_length=20)
     dob = models.DateField(max_length=20)
     address = models.CharField(max_length=50)
+<<<<<<< HEAD
     gender = models.CharField(max_length=50, default='')
     role_id = models.IntegerField()
     role_name = models.CharField(max_length=50)
@@ -147,3 +152,8 @@ class Student(models.Model):
     class Meta:
         db_table = "sos_student"
 
+=======
+
+    class Meta:
+        db_table = 'sos_user'
+>>>>>>> 6c123f79b96a2c4e81d089ef36805412300a59fb
