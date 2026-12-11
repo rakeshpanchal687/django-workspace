@@ -11,7 +11,7 @@
     <div align="center">
         <h1 style="margin-bottom: -10px; color: navy;">
             {% if form.id > 0 %}
-            Faculty User
+            Update Faculty
             {% else %}
             Add Faculty
             {% endif %}
@@ -36,7 +36,7 @@
                 <td style="position: fixed;"><font color="red">{{ form.input_error.last_name }}</font></td>
             </tr>
             <tr>
-                <th>Email :</th>
+                <th>Email:</th>
                 <td><input type="text" name="email" value="{{ form.email }}"></td>
                 <td style="position: fixed;"><font color="red">{{ form.input_error.email }}</font></td>
             </tr>
@@ -47,13 +47,13 @@
             </tr>
             <tr>
                 <th>Address:</th>
-                <td><input type="date" name="address" value="{{ form.address }}" style="width:98%"></td>
+                <td><input type="text" name="address" value="{{ form.address }}"></td>
                 <td style="position: fixed;"><font color="red">{{ form.input_error.address }}</font></td>
             </tr>
             <tr>
                 <th>Gender:</th>
                 <td>
-                     {{ preload_data.gender_select|safe }}
+                    {{ preload_data.gender_select|safe }}
                 </td>
                 <td style="position: fixed; color: red;">{{ form.input_error.gender }}</td>
             </tr>
@@ -65,23 +65,23 @@
             <tr>
                 <th>College:</th>
                 <td>
-                    {{ preload_data.role_select|safe }}
+                    {{ preload_data.college_select|safe }}
                 </td>
-                <td style="position: fixed; color: red;">{{ form.input_error.role_id }}</td>
+                <td style="position: fixed; color: red;">{{ form.input_error.college_id }}</td>
             </tr>
-             <tr>
+            <tr>
                 <th>Subject:</th>
                 <td>
-                    {{ preload_data.role_select|safe }}
+                    {{ preload_data.subject_select|safe }}
                 </td>
-                <td style="position: fixed; color: red;">{{ form.input_error.role_id }}</td>
+                <td style="position: fixed; color: red;">{{ form.input_error.subject_id }}</td>
             </tr>
-             <tr>
+            <tr>
                 <th>Course:</th>
                 <td>
-                    {{ preload_data.role_select|safe }}
+                    {{ preload_data.course_select|safe }}
                 </td>
-                <td style="position: fixed; color: red;">{{ form.input_error.role_id }}</td>
+                <td style="position: fixed; color: red;">{{ form.input_error.course_id }}</td>
             </tr>
             <tr>
                 <th></th>

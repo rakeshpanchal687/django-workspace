@@ -1,7 +1,7 @@
 from django.shortcuts import render, redirect
 
 from .base_ctl import BaseCtl
-from ..models import Role, Course
+from ..models import Course
 from ..service.course_service import CourseService
 from ..utility.data_validator import DataValidator
 
@@ -77,4 +77,4 @@ class CourseCtl(BaseCtl):
         return CourseService()
 
     def get_template(self):
-        return 'role.html'
+        return 'course.html'

@@ -1,13 +1,27 @@
 from django.shortcuts import render
 
 from .base_ctl import BaseCtl
-from ..models import  Subject
+from ..models import Subject
 from ..service.course_service import CourseService
 from ..service.subject_service import SubjectService
 from ..utility.data_validator import DataValidator
+from ..utility.html_utility import HtmlUtility
 
 
 class SubjectCtl(BaseCtl):
+
+    def preload(self, request):
+        course_list = CourseService().search({})
+
+        preload_data = {}
+
+        preload_data["course_select"] = HtmlUtility.get_list_from_beans(
+            "courseId",
+            int(self.form.get("course_id") or 0),
+            course_list
+        )
+
+        return preload_data
 
     def input_validation(self, request):
         input_error = self.form.get("input_error")
@@ -18,11 +32,11 @@ class SubjectCtl(BaseCtl):
             input_error['error'] = True
 
         if DataValidator.is_null(request.POST.get('description', '')):
-            input_error['description'] = 'Description is required'
+            input_error['description'] = 'description is required'
             input_error['error'] = True
 
-        if DataValidator.is_null(request.POST.get('course_id', '')):
-            input_error['course_id'] = 'course_id is required'
+        if DataValidator.is_null(request.POST.get("courseId", '')) or request.POST.get("courseId") == "0":
+            input_error['course_id'] = 'Course is required'
             input_error['error'] = True
 
         return input_error['error']
@@ -31,13 +45,13 @@ class SubjectCtl(BaseCtl):
         self.form['id'] = int(request.POST.get('id', 0))
         self.form['name'] = request.POST.get('name')
         self.form['description'] = request.POST.get('description')
-        self.form['course_id'] = request.POST.get('course_id')
+        self.form['course_id'] = request.POST.get('courseId')
 
     def form_to_model(self, obj):
         obj.id = self.form['id']
         obj.name = self.form['name']
         obj.description = self.form['description']
-        obj.course_id = self.form['course_id']
+        obj.course_id = int(self.form['course_id'])
         obj.course_name = CourseService().get(self.form['course_id']).name
         return obj
 
@@ -54,7 +68,7 @@ class SubjectCtl(BaseCtl):
             subject = self.get_service().get(id)
             self.model_to_form(subject)
 
-        return render(request, self.get_template(), {'form': self.form})
+        return render(request, self.get_template(), {'form': self.form, 'preload_data': self.preload(request)})
 
     def submit(self, request):
 
@@ -73,7 +87,7 @@ class SubjectCtl(BaseCtl):
             self.form['error'] = True
             self.form['message'] = str(e)
 
-        return render(request, self.get_template(), {'form': self.form})
+        return render(request, self.get_template(), {'form': self.form, 'preload_data': self.preload(request)})
 
     def get_service(self):
         return SubjectService()

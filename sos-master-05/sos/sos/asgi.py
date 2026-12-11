@@ -1,9 +1,5 @@
 """
-<<<<<<< HEAD
 ASGI config for sos project.
-=======
-ASGI config for SOS project.
->>>>>>> 6c123f79b96a2c4e81d089ef36805412300a59fb
 
 It exposes the ASGI callable as a module-level variable named ``application``.
 
