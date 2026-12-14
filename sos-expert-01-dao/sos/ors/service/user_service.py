@@ -1,35 +1,43 @@
+from django.contrib.auth import login
+
+from .base_service import BaseService
 from ..dao.user_dao import UserDAO
 from ..models import User
 
 
-class UserService:
+class UserService(BaseService):
 
     def get_dao(self):
         return UserDAO()
 
-    def save(self, obj):
-        self.get_dao().save(obj)
-
-    def get(self, pk):
-        return self.get_dao().get(pk)
-
-    def delete(self, id):
-        self.get_dao().delete(id)
-
-    def find_by_login(self, login_id):
-        return self.get_dao().find_by_login(login_id)
-
     def authenticate(self, login_id, password):
-        print('user service orm authenticate()')
-        query = User.objects.all()
+        users = self.get_dao().find_by_unique_key('login_id', login_id)
 
-        query = query.filter(login_id=login_id.strip())
-        query = query.filter(password=password.strip())
+        user = users.first()
 
-        if len(query) > 0:
-            return query.first()
+        if user and user.password == password:
+            return user
+
+        return None
+
+    def forgot_password(self, login_id):
+        users = self.get_dao().find_by_unique_key('login_id', login_id)
+
+        user = users.first()
+
+        if user:
+            return user
+
+        return None
+
+    def change_password(self, user_id, old_password, new_password):
+        user = self.get(user_id)
+
+        if user:
+            if user.password == old_password:
+                user.password = new_password
+                self.save(user)
+            else:
+                raise Exception('Old Password is Incorrect')
         else:
-            return None
-
-    def search(self, params):
-        return self.get_dao().search(params)
+            raise Exception("Old Password is Incorrect")

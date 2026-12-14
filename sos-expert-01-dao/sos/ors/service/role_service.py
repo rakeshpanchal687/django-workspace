@@ -1,22 +1,8 @@
+from .base_service import BaseService
 from ..dao.role_dao import RoleDAO
 
 
-class RoleService:
+class RoleService(BaseService):
 
     def get_dao(self):
         return RoleDAO()
-
-    def save(self, obj):
-        self.get_dao().save(obj)
-
-    def get(self, pk):
-        return self.get_dao().get(pk)
-
-    def delete(self, id):
-        self.get_dao().delete(id)
-
-    def find_by_name(self, name):
-        return self.get_dao().find_by_name(name)
-
-    def search(self, params):
-        return self.get_dao().search(params)
